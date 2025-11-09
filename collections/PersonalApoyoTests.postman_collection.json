@@ -1,0 +1,483 @@
+{
+	"info": {
+		"_postman_id": "0805f665-ff2b-49f8-8463-c311ce9a2be8",
+		"name": "PersonalApoyoTests",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "47392844",
+		"_collection_link": "https://li-ramirez-7251978.postman.co/workspace/Lina-Ram%C3%ADrez's-Workspace~9d16a0f4-4289-4c9e-8be7-d0c1780f6195/collection/47392844-0805f665-ff2b-49f8-8463-c311ce9a2be8?action=share&source=collection_link&creator=47392844"
+	},
+	"item": [
+		{
+			"name": "Crear personal apoyo",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()\r",
+							"pm.globals.set(\"personalApoyo_id_1\", data.id);\r",
+							"\r",
+							"pm.test(\"Status code is 201\", function () {\r",
+							"   pm.response.to.have.status(201);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Ana Torres\",\r\n    \"contacto\": \"3109876543\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/personalApoyo",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"personalApoyo"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Crear personal apoyo 2",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()\r",
+							"pm.globals.set(\"personalApoyo_id_2\", data.id);\r",
+							"\r",
+							"pm.test(\"Status code is 201\", function () {\r",
+							"   pm.response.to.have.status(201);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Carlos Pérez\",\r\n    \"contacto\": \"3001234567\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/personalApoyo",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"personalApoyo"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Crear personal apoyo repetido",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"El servidor responde con precondition failed (duplicado)\", function () {\r",
+							"    pm.response.to.have.status(412); \r",
+							"});\r",
+							"\r",
+							"pm.test(\"El mensaje indica duplicado\", function () {\r",
+							"    var jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData.apierror.message).to.eql(\"Ya existe un personal de apoyo con el mismo nombre y contacto.\");\r",
+							"});\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Carlos Pérez\",\r\n    \"contacto\": \"3001234567\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/personalApoyo",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"personalApoyo"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Obtener todo el personal de apoyo",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"No genera error en obtener todo el personal de apoyo\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"var data = JSON.parse(pm.response.text());\r",
+							"\r",
+							"pm.test(\"El arreglo de personal de apoyo no es vacio\", function () {\r",
+							"    pm.expect(data.length).to.be.above(0);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/personalApoyo",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"personalApoyo"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Obtener un personal de apoyo",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"   pm.response.to.have.status(200);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/personalApoyo/{{personalApoyo_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"personalApoyo",
+						"{{personalApoyo_id_1}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Obtener un personal de apoyo que no existe",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {\r",
+							"   pm.response.to.have.status(404);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"Personal de Apoyo no encontrado con id 0\");\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/personalApoyo/0",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"personalApoyo",
+						"0"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Editar un personal de apoyo",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"   pm.response.to.have.status(200);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Ana Torres\",\r\n    \"contacto\": \"3119876543\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/personalApoyo/{{personalApoyo_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"personalApoyo",
+						"{{personalApoyo_id_1}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Editar un personal de apoyo que no existe",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {\r",
+							"   pm.response.to.have.status(404);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"Personal de Apoyo no encontrado con id 0\");\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\":\"Pepe Perez\",\r\n    \"contacto\": \"3119876543\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/personalApoyo/0",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"personalApoyo",
+						"0"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Borrar un personal de apoyo",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Ana Torres\",\r\n    \"contacto\": \"3119876543\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/personalApoyo/{{personalApoyo_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"personalApoyo",
+						"{{personalApoyo_id_1}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Borrar un personal de apoyo 2",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Carlos Pérez\",\r\n    \"contacto\": \"3001234567\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/personalApoyo/{{personalApoyo_id_2}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"personalApoyo",
+						"{{personalApoyo_id_2}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Borrar un personal de apoyo que no existe",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {\r",
+							"   pm.response.to.have.status(404);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"Personal de Apoyo no encontrado con id 0\");\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\":\"Pepe Perez\",\r\n    \"contacto\": \"3119876543\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/personalApoyo/0",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"personalApoyo",
+						"0"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

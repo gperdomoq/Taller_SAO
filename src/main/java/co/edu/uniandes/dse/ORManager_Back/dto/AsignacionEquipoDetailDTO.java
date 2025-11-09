@@ -1,0 +1,13 @@
+package co.edu.uniandes.dse.ORManager_Back.dto;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import lombok.Data;
+
+@Data
+public class AsignacionEquipoDetailDTO extends AsignacionEquipoDTO {
+
+    private List<AlertaConflictoDTO> alertas = new ArrayList<>();
+    
+}

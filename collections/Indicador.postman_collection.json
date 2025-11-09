@@ -1,0 +1,496 @@
+{
+	"info": {
+		"_postman_id": "5a747538-93a0-490b-acb6-3e2d35b9dfc3",
+		"name": "Indicador",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "38105325"
+	},
+	"item": [
+		{
+			"name": "Crear Indicador",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Tasa de eficiencia quirúrgica\",\r\n    \"descripcion\": \"Indicador ajustado con nuevos parámetros\",\r\n    \"valor\": 82.3,\r\n    \"periodo\": \"2025-Q2\"\r\n    \r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/indicadores",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"indicadores"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Crear Indicador",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"id\": 1,\r\n    \"nombre\": \"Tasa de eficiencia quirúrgica\",\r\n    \"descripcion\": \"Indicador ajustado con nuevos parámetros\",\r\n    \"valor\": 82.3,\r\n    \"periodo\": \"2025-Q2\"\r\n\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/indicadores",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"indicadores"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": "",
+					"header": [],
+					"cookie": [
+						{
+							"expires": "Invalid Date",
+							"domain": "",
+							"path": ""
+						}
+					],
+					"body": ""
+				}
+			]
+		},
+		{
+			"name": "Obtener todos los indicadores",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/indicadores",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"indicadores"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Obtener todos los indicadores",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"id\": 1,\r\n    \"nombre\": \"Tasa de eficiencia quirúrgica\",\r\n    \"descripcion\": \"Indicador ajustado con nuevos parámetros\",\r\n    \"valor\": 82.3,\r\n    \"periodo\": \"2025-Q2\",\r\n    \"reporte\":[]\r\n\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/indicadores",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"indicadores"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [],
+					"cookie": [
+						{
+							"expires": "Invalid Date",
+							"domain": "",
+							"path": ""
+						}
+					],
+					"body": ""
+				}
+			]
+		},
+		{
+			"name": "Obtener un indicador",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/indicadores/{{indicador_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"indicadores",
+						"{{indicador_id_1}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Obtener un indicador",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"id\": 1,\r\n    \"nombre\": \"Tasa de eficiencia quirúrgica\",\r\n    \"descripcion\": \"Indicador ajustado con nuevos parámetros\",\r\n    \"valor\": 82.3,\r\n    \"periodo\": \"2025-Q2\",\r\n    \"reporte\":[]\r\n\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/indicadores/{{indicador_id_1}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"indicadores",
+								"{{indicador_id_1}}"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [],
+					"cookie": [
+						{
+							"expires": "Invalid Date",
+							"domain": "",
+							"path": ""
+						}
+					],
+					"body": ""
+				}
+			]
+		},
+		{
+			"name": "Obtener un indicador que no existe",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/indicadores/0",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"indicadores",
+						"0"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Obtener un indicador que no existe",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"apierror\": {\r\n        \"status\": \"NOT_FOUND\",\r\n        \"timestamp\": \"21-02-2023 10:01:09\",\r\n        \"message\": \"The indicador with the given id was not found\"\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/indicadores/0",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"indicadores",
+								"0"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "",
+					"header": [],
+					"cookie": [
+						{
+							"expires": "Invalid Date",
+							"domain": "",
+							"path": ""
+						}
+					],
+					"body": ""
+				}
+			]
+		},
+		{
+			"name": "Actualizar un indicador",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/indicadores/{{indicador_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"indicadores",
+						"{{indicador_id_1}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Actualizar un indicador",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"id\": 1,\r\n    \"nombre\": \"Tasa de eficiencia plastica\",\r\n    \"descripcion\": \"Indicador ajustado con nuevos parámetros\",\r\n    \"valor\": 82.3,\r\n    \"periodo\": \"2025-Q2\",\r\n    \"reporte\":[]\r\n\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/indicadores/{{indicador_id_1}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"indicadores",
+								"{{indicador_id_1}}"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [],
+					"cookie": [
+						{
+							"expires": "Invalid Date",
+							"domain": "",
+							"path": ""
+						}
+					],
+					"body": ""
+				}
+			]
+		},
+		{
+			"name": "Actualizar un indicador que no existe",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/indicadores/0",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"indicadores",
+						"0"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Actualizar un indicador que no existe",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"apierror\": {\r\n        \"status\": \"NOT_FOUND\",\r\n        \"timestamp\": \"21-02-2023 10:01:09\",\r\n        \"message\": \"The indicador with the given id was not found\"\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/indicadores/0",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"indicadores",
+								"0"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "",
+					"header": [],
+					"cookie": [
+						{
+							"expires": "Invalid Date",
+							"domain": "",
+							"path": ""
+						}
+					],
+					"body": ""
+				}
+			]
+		},
+		{
+			"name": "Borrar un indicador",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/indicadores/{{indicador_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"indicadores",
+						"{{indicador_id_1}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar un indicador",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{http://localhost:8080/api}}/indicadores/{{indicador_id_1}}",
+							"host": [
+								"{{http://localhost:8080/api}}"
+							],
+							"path": [
+								"indicadores",
+								"{{indicador_id_1}}"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Borrar un indicador que no existe",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/indicadores/0",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"indicadores",
+						"0"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar un indicador que no existe",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"apierror\": {\r\n        \"status\": \"NOT_FOUND\",\r\n        \"timestamp\": \"21-02-2023 10:01:09\",\r\n        \"message\": \"The indicador with the given id was not found\"\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/indicadores/0",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"indicadores",
+								"0"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "",
+					"header": [],
+					"cookie": [
+						{
+							"expires": "Invalid Date",
+							"domain": "",
+							"path": ""
+						}
+					],
+					"body": ""
+				}
+			]
+		}
+	]
+}

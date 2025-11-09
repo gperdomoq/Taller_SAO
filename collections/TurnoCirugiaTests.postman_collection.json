@@ -1,0 +1,1086 @@
+{
+	"info": {
+		"_postman_id": "44382bc1-2b6e-4857-a088-e4b7efd9850a",
+		"name": "TurnoCirugiaTests",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "47392844",
+		"_collection_link": "https://li-ramirez-7251978.postman.co/workspace/Lina-Ram%C3%ADrez's-Workspace~9d16a0f4-4289-4c9e-8be7-d0c1780f6195/collection/47392844-44382bc1-2b6e-4857-a088-e4b7efd9850a?action=share&source=collection_link&creator=47392844"
+	},
+	"item": [
+		{
+			"name": "Crear un quirofano",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()\r",
+							"pm.globals.set(\"quirofano_id_1\", data.id);\r",
+							"\r",
+							"pm.test(\"Status code is 201\", function () {\r",
+							"   pm.response.to.have.status(201);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Qx-01\",\r\n    \"ubicacion\": \"Piso 2 - Ala Norte\",\r\n    \"tipo\": \"PEDIATRIA\",\r\n    \"estado\": \"DISPONIBLE\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/quirofanos",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"quirofanos"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Crear paciente",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()\r",
+							"pm.globals.set(\"paciente_id_1\", data.id);\r",
+							"\r",
+							"pm.test(\"Status code is 201\", function () {\r",
+							"   pm.response.to.have.status(201);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Juan Castaño\",\r\n    \"contacto\": \"3119876543\", \r\n    \"noHistoria\": \"HC-12345\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/pacientes",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"pacientes"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Crear paciente 2",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()\r",
+							"pm.globals.set(\"paciente_id_2\", data.id);\r",
+							"\r",
+							"pm.test(\"Status code is 201\", function () {\r",
+							"   pm.response.to.have.status(201);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Juan Rojas\",\r\n    \"contacto\": \"3229876543\", \r\n    \"noHistoria\": \"HC-12346\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/pacientes",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"pacientes"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Crear agenda",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()\r",
+							"pm.globals.set(\"agenda_id_1\", data.id);\r",
+							"\r",
+							"pm.test(\"Status code is 201\", function () {\r",
+							"   pm.response.to.have.status(201);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\":\"Agenda principal\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/agendasCirugias",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"agendasCirugias"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Crear cirugia",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()\r",
+							"pm.globals.set(\"cirugia_id_1\", data.id);\r",
+							"\r",
+							"pm.test(\"Status code is 201\", function () {\r",
+							"   pm.response.to.have.status(201);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"procedimiento\": \"Apendicectomía\",\r\n  \"urgente\": true,\r\n  \"fecha\": \"2025-10-28\",\r\n  \"horaInicio\": \"10:00:00\",\r\n  \"horaFin\": \"12:00:00\",\r\n  \"horaInicioReal\": null,\r\n  \"horaFinReal\": null,\r\n  \"duracionEstimadaMin\": 120,\r\n  \"duracionRealMin\": 0,\r\n  \"estado\": \"PROGRAMADA\",\r\n  \"quirofano\": {\r\n    \"id\": {{quirofano_id_1}}\r\n  },\r\n  \"paciente\": {\r\n    \"id\": {{paciente_id_1}}\r\n  },\r\n  \"agenda\": {\r\n    \"id\": {{agenda_id_1}}\r\n  }\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/cirugias",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"cirugias"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Crear cirugia 2",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()\r",
+							"pm.globals.set(\"cirugia_id_2\", data.id);\r",
+							"\r",
+							"pm.test(\"Status code is 201\", function () {\r",
+							"   pm.response.to.have.status(201);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"procedimiento\": \"Transplante\",\r\n  \"urgente\": true,\r\n  \"fecha\": \"2025-10-28\",\r\n  \"horaInicio\": \"16:00:00\",\r\n  \"horaFin\": \"20:00:00\",\r\n  \"horaInicioReal\": null,\r\n  \"horaFinReal\": null,\r\n  \"duracionEstimadaMin\": 120,\r\n  \"duracionRealMin\": 0,\r\n  \"estado\": \"PROGRAMADA\",\r\n  \"quirofano\": {\r\n    \"id\": {{quirofano_id_1}}\r\n  },\r\n  \"paciente\": {\r\n    \"id\": {{paciente_id_2}}\r\n  },\r\n  \"agenda\": {\r\n    \"id\": {{agenda_id_1}}\r\n  }\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/cirugias",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"cirugias"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Crear un turno",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()\r",
+							"pm.globals.set(\"turno_id_1\", data.id);\r",
+							"\r",
+							"pm.test(\"Status code is 201\", function () {\r",
+							"   pm.response.to.have.status(201);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"inicioTurno\": \"2025-10-28T08:00:00\",\r\n    \"finTurno\": \"2025-10-29T08:00:00\",\r\n    \"estado\": \"CONFIRMADO\",\r\n    \"tipoTurno\": \"ACTIVO\"\r\n    \r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/turnos",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"turnos"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Agregar una cirugia a un turno",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"   pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/turnos/{{turno_id_1}}/cirugias/{{cirugia_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"turnos",
+						"{{turno_id_1}}",
+						"cirugias",
+						"{{cirugia_id_1}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Agregar una cirugia que no existe a un turno",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {\r",
+							"   pm.response.to.have.status(404);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"    pm.expect(data.apierror.message).to.eql(\"Cirugia no encontrada\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/turnos/{{turno_id_1}}/cirugias/0",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"turnos",
+						"{{turno_id_1}}",
+						"cirugias",
+						"0"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Obtener una cirugia de un turno",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"   pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/turnos/{{turno_id_1}}/cirugias/{{cirugia_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"turnos",
+						"{{turno_id_1}}",
+						"cirugias",
+						"{{cirugia_id_1}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Obtener una cirugia que no existe de un turno",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {\r",
+							"   pm.response.to.have.status(404);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"Cirugia no encontrada\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/turnos/{{turno_id_1}}/cirugias/0",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"turnos",
+						"{{turno_id_1}}",
+						"cirugias",
+						"0"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Obtener una cirugia no asociado de un turno",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 412\", function () {\r",
+							"   pm.response.to.have.status(412);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"La cirugía no está asociada al turno\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/turnos/{{turno_id_1}}/cirugias/{{cirugia_id_2}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"turnos",
+						"{{turno_id_1}}",
+						"cirugias",
+						"{{cirugia_id_2}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Asociar cirugias a un turno",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"   pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "[\r\n    {\r\n        \"id\": {{cirugia_id_1}}\r\n    },\r\n    {\r\n\r\n        \"id\": {{cirugia_id_2}}\r\n    }\r\n]",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/turnos/{{turno_id_1}}/cirugias",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"turnos",
+						"{{turno_id_1}}",
+						"cirugias"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Obtener todas las cirugias de un turno",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('Numero de cirugias > ' + 0, function () {\r",
+							"   var data = pm.response.json()\r",
+							"   pm.expect(data.length).to.greaterThan(0)\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"   pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/turnos/{{turno_id_1}}/cirugias",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"turnos",
+						"{{turno_id_1}}",
+						"cirugias"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Asociar cirugias que no existen a un turno",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {\r",
+							"   pm.response.to.have.status(404);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"Cirugia no encontrada\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "[\r\n    {\r\n        \"id\": 0\r\n    }\r\n]",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/turnos/{{turno_id_1}}/cirugias",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"turnos",
+						"{{turno_id_1}}",
+						"cirugias"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Borrarle una cirugia a un turno",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/turnos/{{turno_id_1}}/cirugias/{{cirugia_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"turnos",
+						"{{turno_id_1}}",
+						"cirugias",
+						"{{cirugia_id_1}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Borrarle una cirugia 2 a un turno",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/turnos/{{turno_id_1}}/cirugias/{{cirugia_id_2}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"turnos",
+						"{{turno_id_1}}",
+						"cirugias",
+						"{{cirugia_id_2}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Borrarle una cirugia que no existe a un turno",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {\r",
+							"   pm.response.to.have.status(404);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"Cirugia no encontrada\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/turnos/{{turno_id_1}}/cirugias/0",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"turnos",
+						"{{turno_id_1}}",
+						"cirugias",
+						"0"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Borrarle una cirugia a un turno que no existe",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {\r",
+							"   pm.response.to.have.status(404);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"Turno no encontrado\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/turnos/0/cirugias/{{cirugia_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"turnos",
+						"0",
+						"cirugias",
+						"{{cirugia_id_1}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Borrar un turno",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/turnos/{{turno_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"turnos",
+						"{{turno_id_1}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Borrar una cirugia",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/cirugias/{{cirugia_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"cirugias",
+						"{{cirugia_id_1}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Borrar una cirugia 2",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/cirugias/{{cirugia_id_2}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"cirugias",
+						"{{cirugia_id_2}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Borrar una agenda",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\":\"Agenda principal\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/agendasCirugias/{{agenda_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"agendasCirugias",
+						"{{agenda_id_1}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Borrar un paciente",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Juan Castaño\",\r\n    \"contacto\": \"3119876543\", \r\n    \"noHistoria\": \"HC-12345\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/pacientes/{{paciente_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"pacientes",
+						"{{paciente_id_1}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Borrar un paciente 2",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Juan Rojas\",\r\n    \"contacto\": \"3229876543\", \r\n    \"noHistoria\": \"HC-12346\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/pacientes/{{paciente_id_2}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"pacientes",
+						"{{paciente_id_2}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Borrar un quirofano",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/quirofanos/{{quirofano_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"quirofanos",
+						"{{quirofano_id_1}}"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

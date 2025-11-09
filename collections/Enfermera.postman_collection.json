@@ -1,0 +1,116 @@
+{
+	"info": {
+		"_postman_id": "0b46d0a2-1536-44c0-9dfe-bf89c6997524",
+		"name": "Enfermera",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "44481256"
+	},
+	"item": [
+		{
+			"name": "Crear una enfermera",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"nombre\": \"Enfermera\",\r\n  \"contacto\": \"enfermera@hospital.com\",\r\n  \"especialidad\": \"Cardiología\",\r\n  \"disponible\": true\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/enfermeras",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"enfermeras"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Obtener todas las enfermeras",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/enfermeras",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"enfermeras"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Obtener una enfermera",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/enfermeras/1",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"enfermeras",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Eliminar una enfermera",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/enfermeras/1",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"enfermeras",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Actualizar enfermera",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"nombre\": \"Enfermera\",\r\n  \"contacto\": \"enfermera@hospital.com\",\r\n  \"especialidad\": \"Cardiología\",\r\n  \"disponible\": false\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/enfermeras/2",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"enfermeras",
+						"2"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

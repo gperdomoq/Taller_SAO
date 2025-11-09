@@ -1,0 +1,245 @@
+{
+	"info": {
+		"_postman_id": "2d8e4046-8916-4ec4-adbc-6e9bae7a7b5a",
+		"name": "InventarioInsumo",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "41881825"
+	},
+	"item": [
+		{
+			"name": "Crear Inventario",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test('status 2xx', () => pm.response.code>=200 && pm.response.code<300);",
+							"pm.test('content-type json', () => (pm.response.headers.get('Content-Type')||'').includes('application/json'));",
+							"const b = pm.response.json(); pm.environment.set('inventarioId', b.id);",
+							"pm.test('inventarioId seteado', () => !!pm.environment.get('inventarioId'));"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"nombre\": \"Inventario E2E\", \"ubicacion\": \"Depósito QA\"}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/inventarios",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"inventarios"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Crear Insumo",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test('status 2xx', () => pm.response.code>=200 && pm.response.code<300);",
+							"pm.test('content-type json', () => (pm.response.headers.get('Content-Type')||'').includes('application/json'));",
+							"const b = pm.response.json(); pm.environment.set('insumoId', b.id);",
+							"pm.test('insumoId seteado', () => !!pm.environment.get('insumoId'));"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"nombre\": \"Guantes E2E\", \"tipo\": \"DESCARTABLE\", \"cantidad\": 50}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/insumos",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"insumos"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Vincular insumo a inventario",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('link 200/201', () => [200,201].includes(pm.response.code));"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/inventarios/{{inventario_id}}/insumos/{{insumo_id}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"inventarios",
+						"{{inventario_id}}",
+						"insumos",
+						"{{insumo_id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Obtener insumos por inventario",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"let arr = []; try { arr = pm.response.json(); } catch(e) {}",
+							"const id = Number(pm.environment.get('insumoId'));",
+							"pm.test('lista contiene insumoId', () => Array.isArray(arr) && arr.some(x => (x?.id ?? x?.insumoId) == id));"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/inventarios/{{inventario_id}}/insumos",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"inventarios",
+						"{{inventario_id}}",
+						"insumos"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Reemplazar insumos",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('PUT 200/204', () => [200,204].includes(pm.response.code));"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "[{{insumoId}}]"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/inventarios/{{inventario_id}}/insumos",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"inventarios",
+						"{{inventario_id}}",
+						"insumos"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Desvincular insumo",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('DELETE 200/202/204', () => [200,202,204].includes(pm.response.code));"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/inventarios/{{inventario_id}}/insumos/{{insumo_id}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"inventarios",
+						"{{inventario_id}}",
+						"insumos",
+						"{{insumo_id}}"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080/api"
+		},
+		{
+			"key": "inventarioId",
+			"value": ""
+		},
+		{
+			"key": "insumoId",
+			"value": ""
+		}
+	]
+}

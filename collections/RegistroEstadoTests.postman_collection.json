@@ -1,0 +1,800 @@
+{
+	"info": {
+		"_postman_id": "d3b1741b-44e6-43f9-96c7-7299f9cde4c5",
+		"name": "RegistroEstadoTests",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "47392844",
+		"_collection_link": "https://li-ramirez-7251978.postman.co/workspace/9d16a0f4-4289-4c9e-8be7-d0c1780f6195/collection/47392844-d3b1741b-44e6-43f9-96c7-7299f9cde4c5?action=share&source=collection_link&creator=47392844"
+	},
+	"item": [
+		{
+			"name": "Crear un quirofano",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()\r",
+							"pm.globals.set(\"quirofano_id_1\", data.id);\r",
+							"\r",
+							"pm.test(\"Status code is 201\", function () {\r",
+							"   pm.response.to.have.status(201);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Qx-01\",\r\n    \"ubicacion\": \"Piso 2 - Ala Norte\",\r\n    \"tipo\": \"PEDIATRIA\",\r\n    \"estado\": \"DISPONIBLE\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/quirofanos",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"quirofanos"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Crear paciente",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()\r",
+							"pm.globals.set(\"paciente_id_1\", data.id);\r",
+							"\r",
+							"pm.test(\"Status code is 201\", function () {\r",
+							"   pm.response.to.have.status(201);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Juan Castaño\",\r\n    \"contacto\": \"3119876543\", \r\n    \"noHistoria\": \"HC-12345\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/pacientes",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"pacientes"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Crear agenda",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()\r",
+							"pm.globals.set(\"agenda_id_1\", data.id);\r",
+							"\r",
+							"pm.test(\"Status code is 201\", function () {\r",
+							"   pm.response.to.have.status(201);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\":\"Agenda principal\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/agendasCirugias",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"agendasCirugias"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Crear cirugia",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()\r",
+							"pm.globals.set(\"cirugia_id_1\", data.id);\r",
+							"\r",
+							"pm.test(\"Status code is 201\", function () {\r",
+							"   pm.response.to.have.status(201);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"procedimiento\": \"Apendicectomía\",\r\n  \"urgente\": true,\r\n  \"fecha\": \"2025-09-15\",\r\n  \"horaInicio\": \"10:00:00\",\r\n  \"horaFin\": \"12:00:00\",\r\n  \"horaInicioReal\": null,\r\n  \"horaFinReal\": null,\r\n  \"duracionEstimadaMin\": 120,\r\n  \"duracionRealMin\": 0,\r\n  \"estado\": \"PROGRAMADA\",\r\n  \"quirofano\": {\r\n    \"id\": {{quirofano_id_1}}\r\n  },\r\n  \"paciente\": {\r\n    \"id\": {{paciente_id_1}}\r\n  },\r\n  \"agenda\": {\r\n    \"id\": {{agenda_id_1}}\r\n  }\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/cirugias",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"cirugias"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Crear una enfermera",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()\r",
+							"pm.globals.set(\"enfermera_id_1\", data.id);\r",
+							"\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"   pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"nombre\": \"Enfermera\",\r\n  \"contacto\": \"enfermera@hospital.com\",\r\n  \"especialidad\": \"Cardiología\",\r\n  \"disponible\": true\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/enfermeras",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"enfermeras"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Crear RegistroEstado",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json();",
+							"pm.globals.set(\"registroestado_id_1\", data.id);",
+							"pm.test(\"Status 201\", () => pm.response.to.have.status(201));",
+							"pm.test(\"Tiene enfermeraId y cirugiaId\", () => {",
+							"  pm.expect(data.enfermeraId).to.exist;",
+							"  pm.expect(data.cirugiaId).to.exist;",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"fecha\": \"2025-04-10\",\n  \"nuevoEstado\": \"PROGRAMADA\",\n  \"observaciones\": \"Agendado por enfermería\",\n  \"enfermeraId\": {{enfermera_id_1}},\n  \"cirugiaId\": {{cirugia_id_1}}\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/registros-estado",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"registros-estado"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Obtener todos los registros de estado",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+							"var data = pm.response.json();",
+							"pm.test(\"Es arreglo\", () => pm.expect(data).to.be.an('array'));"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/registros-estado",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"registros-estado"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Obtener un registro de estado",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+							"var data = pm.response.json();",
+							"pm.test(\"Id coincide\", () => pm.expect(data.id).to.eql(parseInt(pm.globals.get('registroestado_id_1'))));"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/registros-estado/{{registroestado_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"registros-estado",
+						"{{registroestado_id_1}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Obtener un registro de estado que no existe",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status 404\", () => pm.response.to.have.status(404));",
+							"var data = pm.response.json();",
+							"pm.test(\"Mensaje esperado\", () => pm.expect(data.apierror.message).to.eql(\"Registro de estado no encontrado\"));"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/registros-estado/0",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"registros-estado",
+						"0"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Actualizar un registro de estado",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+							"var data = pm.response.json();",
+							"pm.test(\"Estado actualizado\", () => pm.expect(data.nuevoEstado).to.eql(\"EN_PROGRESO\"));",
+							"pm.test(\"Mantiene enfermeraId/cirugiaId\", () => {",
+							"  pm.expect(data.enfermeraId).to.exist;",
+							"  pm.expect(data.cirugiaId).to.exist;",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"fecha\": \"2025-04-11\",\n  \"nuevoEstado\": \"EN_PROGRESO\",\n  \"observaciones\": \"Paciente en quirófano\",\n  \"enfermeraId\": {{enfermera_id_1}},\n  \"cirugiaId\": {{cirugia_id_1}}\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/registros-estado/{{registroestado_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"registros-estado",
+						"{{registroestado_id_1}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Actualizar un registro de estado que no existe",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status 404\", () => pm.response.to.have.status(404));",
+							"var data = pm.response.json();",
+							"pm.test(\"Mensaje esperado\", () => pm.expect(data.apierror.message).to.eql(\"Registro de estado no encontrado\"));"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"fecha\": \"2025-04-12\",\n  \"nuevoEstado\": \"FINALIZADA\",\n  \"observaciones\": \"N/A\",\n  \"enfermeraId\": {{enfermera_id_1}},\n  \"cirugiaId\": {{cirugia_id_1}}\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/registros-estado/0",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"registros-estado",
+						"0"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Validación 412 sin enfermeraId",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status 412\", () => pm.response.to.have.status(412));",
+							"var data = pm.response.json();",
+							"pm.test(\"Mensaje esperado\", () => pm.expect(data.apierror.message).to.eql(\"enfermeraId es obligatorio\"));"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"fecha\": \"2025-04-10\",\n  \"nuevoEstado\": \"PROGRAMADA\",\n  \"observaciones\": \"Agendado por enfermería\",\n  \"cirugiaId\": 1\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/registros-estado",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"registros-estado"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Validación 412 sin cirugiaId",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status 412\", () => pm.response.to.have.status(412));",
+							"var data = pm.response.json();",
+							"pm.test(\"Mensaje esperado\", () => pm.expect(data.apierror.message).to.eql(\"cirugiaId es obligatorio\"));"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"fecha\": \"2025-04-10\",\n  \"nuevoEstado\": \"PROGRAMADA\",\n  \"observaciones\": \"Agendado por enfermería\",\n  \"enfermeraId\": 1\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/registros-estado",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"registros-estado"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Borrar un registro de estado",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status 204\", () => pm.response.to.have.status(204));"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/registros-estado/{{registroestado_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"registros-estado",
+						"{{registroestado_id_1}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Eliminar una enfermera",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/enfermeras/{{enfermera_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"enfermeras",
+						"{{enfermera_id_1}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Borrar un registro de estado que no existe",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status 404\", () => pm.response.to.have.status(404));",
+							"var data = pm.response.json();",
+							"pm.test(\"Mensaje esperado\", () => pm.expect(data.apierror.message).to.eql(\"Registro de estado no encontrado\"));"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/registros-estado/0",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"registros-estado",
+						"0"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Borrar una cirugia",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"procedimiento\": \"Apendicectomía\",\r\n  \"urgente\": true,\r\n  \"fecha\": \"2025-09-15\",\r\n  \"horaInicio\": \"10:00:00\",\r\n  \"horaFin\": \"12:00:00\",\r\n  \"horaInicioReal\": null,\r\n  \"horaFinReal\": null,\r\n  \"duracionEstimadaMin\": 120,\r\n  \"duracionRealMin\": 0,\r\n  \"estado\": \"PROGRAMADA\",\r\n  \"quirofano\": {\r\n    \"id\": {{quirofano_id_1}}\r\n  },\r\n  \"paciente\": {\r\n    \"id\": {{paciente_id_1}}\r\n  },\r\n  \"agenda\": {\r\n    \"id\": {{agenda_id_1}}\r\n  }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/cirugias/{{cirugia_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"cirugias",
+						"{{cirugia_id_1}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Borrar una agenda",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\":\"Agenda principal\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/agendasCirugias/{{agenda_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"agendasCirugias",
+						"{{agenda_id_1}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Borrar un paciente",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Juan Castaño\",\r\n    \"contacto\": \"3119876543\", \r\n    \"noHistoria\": \"HC-12345\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/pacientes/{{paciente_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"pacientes",
+						"{{paciente_id_1}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Borrar un quirofano",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Qx-01\",\r\n    \"ubicacion\": \"Piso 2 - Ala Norte\",\r\n    \"tipo\": \"PEDIATRIA\",\r\n    \"estado\": \"DISPONIBLE\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/quirofanos/{{quirofano_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"quirofanos",
+						"{{quirofano_id_1}}"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080/api"
+		}
+	]
+}

@@ -1,0 +1,242 @@
+{
+	"info": {
+		"_postman_id": "3685d28d-3b43-4315-b788-689dc84bfb9d",
+		"name": "InsumoInventario",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "47392844",
+		"_collection_link": "https://li-ramirez-7251978.postman.co/workspace/9d16a0f4-4289-4c9e-8be7-d0c1780f6195/collection/47392844-3685d28d-3b43-4315-b788-689dc84bfb9d?action=share&source=collection_link&creator=47392844"
+	},
+	"item": [
+		{
+			"name": "Crear Insumo",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('201 Created', ()=>pm.response.to.have.status(201)); pm.environment.set('insumoId', pm.response.json().id);"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"nombre\": \"Guantes\",\n  \"unidad\": \"caja\",\n  \"tipo\": \"DESECHABLE\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/insumos",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"insumos"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Crear Inventario",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('201 Created', ()=>pm.response.to.have.status(201)); pm.environment.set('inventarioId', pm.response.json().id);"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"cantidadDisponible\": 200,\n  \"puntoReposicion\": 50\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/inventarios",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"inventarios"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Reasociar Inventario a un Insumo",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('OK', ()=>pm.expect(pm.response.code).to.be.oneOf([200,201,204]));"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/insumos/{{insumoId}}/inventarios/{{inventarioId}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"insumos",
+						"{{insumoId}}",
+						"inventarios",
+						"{{inventarioId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Obtener Inventario de un Insumo",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('OK', ()=>pm.expect(pm.response.code).to.be.oneOf([200,201,204]));"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/insumos/{{insumoId}}/inventarios",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"insumos",
+						"{{insumoId}}",
+						"inventarios"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Eliminar relación Insumo-Inventario",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('OK', ()=>pm.expect(pm.response.code).to.be.oneOf([200,201,204]));"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/insumos/{{insumoId}}/inventarios",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"insumos",
+						"{{insumoId}}",
+						"inventarios"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Eliminar Insumo",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('204 No Content', ()=>pm.response.to.have.status(204));"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/insumos/{{insumoId}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"insumos",
+						"{{insumoId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Eliminar Inventario",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('204 No Content', ()=>pm.response.to.have.status(204));"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/inventarios/{{inventarioId}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"inventarios",
+						"{{inventarioId}}"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

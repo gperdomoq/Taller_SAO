@@ -1,0 +1,171 @@
+{
+	"info": {
+		"_postman_id": "2d95509a-4f6d-42c1-9606-fb962a746f6c",
+		"name": "Instrumento",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "41881825"
+	},
+	"item": [
+		{
+			"name": "Crear Instrumento",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test('201 Created', ()=>pm.response.to.have.status(201)); pm.environment.set('instrumento_id', pm.response.json().id);"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"nombre\": \"Bisturí\",\n  \"unidad\": \"pieza\",\n  \"tipo\": \"IMPLANTE\",\n  \"esterilizado\": true,\n  \"reutilizable\": false\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/instrumentos",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"instrumentos"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Listar Instrumentos",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test('200/201 OK', ()=>pm.expect(pm.response.code).to.be.oneOf([200,201]));"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/instrumentos",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"instrumentos"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Actualizar Instrumento",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test('200/201 OK', ()=>pm.expect(pm.response.code).to.be.oneOf([200,201]));"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"nombre\": \"Bisturí #22\",\n  \"unidad\": \"pieza\",\n  \"tipo\": \"IMPLANTE\",\n  \"esterilizado\": true,\n  \"reutilizable\": false\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/instrumentos/{{instrumento_id}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"instrumentos",
+						"{{instrumento_id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Obtener Instrumento",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test('200/201 OK', ()=>pm.expect(pm.response.code).to.be.oneOf([200,201]));"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/instrumentos/{{instrumento_id}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"instrumentos",
+						"{{instrumento_id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Eliminar Instrumento",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test('204 No Content', ()=>pm.response.to.have.status(204));"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/instrumentos/{{instrumento_id}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"instrumentos",
+						"{{instrumento_id}}"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

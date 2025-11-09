@@ -1,0 +1,741 @@
+{
+	"info": {
+		"_postman_id": "bfdf5f17-f745-4127-b19f-ab0f9a050ea8",
+		"name": "QuirofanoPersonalApoyoTests",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "47392844",
+		"_collection_link": "https://li-ramirez-7251978.postman.co/workspace/Lina-Ram%C3%ADrez's-Workspace~9d16a0f4-4289-4c9e-8be7-d0c1780f6195/collection/47392844-bfdf5f17-f745-4127-b19f-ab0f9a050ea8?action=share&source=collection_link&creator=47392844"
+	},
+	"item": [
+		{
+			"name": "Crear personal apoyo",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()\r",
+							"pm.globals.set(\"personalApoyo_id_1\", data.id);\r",
+							"\r",
+							"pm.test(\"Status code is 201\", function () {\r",
+							"   pm.response.to.have.status(201);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Ana Torres\",\r\n    \"contacto\": \"3109876543\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/personalApoyo",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"personalApoyo"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Crear personal apoyo 2",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()\r",
+							"pm.globals.set(\"personalApoyo_id_2\", data.id);\r",
+							"\r",
+							"pm.test(\"Status code is 201\", function () {\r",
+							"   pm.response.to.have.status(201);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Carlos Pérez\",\r\n    \"contacto\": \"3001234567\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/personalApoyo",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"personalApoyo"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Crear un quirofano",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()\r",
+							"pm.globals.set(\"quirofano_id_1\", data.id);\r",
+							"\r",
+							"pm.test(\"Status code is 201\", function () {\r",
+							"   pm.response.to.have.status(201);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Qx-01\",\r\n    \"ubicacion\": \"Piso 2 - Ala Norte\",\r\n    \"tipo\": \"PEDIATRIA\",\r\n    \"estado\": \"DISPONIBLE\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/quirofanos",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"quirofanos"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Agregar un personal de apoyo a un quirofano",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 201\", function () {\r",
+							"   pm.response.to.have.status(201);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/quirofanos/{{quirofano_id_1}}/personalApoyo/{{personalApoyo_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"quirofanos",
+						"{{quirofano_id_1}}",
+						"personalApoyo",
+						"{{personalApoyo_id_1}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Agregar un personal de apoyo que no existe a un quirofano",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {\r",
+							"   pm.response.to.have.status(404);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"Personal de apoyo no encontrado\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/quirofanos/{{quirofano_id_1}}/personalApoyo/0",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"quirofanos",
+						"{{quirofano_id_1}}",
+						"personalApoyo",
+						"0"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Obtener el personal de apoyo de un quirofano",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('Cantidad de personal de apoyo > ' + 0, function () {\r",
+							"   var data = pm.response.json()\r",
+							"   pm.expect(data.length).to.greaterThan(0)\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"   pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/quirofanos/{{quirofano_id_1}}/personalApoyo",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"quirofanos",
+						"{{quirofano_id_1}}",
+						"personalApoyo"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Obtener un personal de apoyo de un quirofano",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"   pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/quirofanos/{{quirofano_id_1}}/personalApoyo/{{personalApoyo_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"quirofanos",
+						"{{quirofano_id_1}}",
+						"personalApoyo",
+						"{{personalApoyo_id_1}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Obtener un personal de apoyo que no existe de un quirofano",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {\r",
+							"   pm.response.to.have.status(404);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"Personal de apoyo no encontrado\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/quirofanos/{{quirofano_id_1}}/personalApoyo/0",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"quirofanos",
+						"{{quirofano_id_1}}",
+						"personalApoyo",
+						"0"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Obtener un personal de apoyo no asociado de un quirofano",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 412\", function () {\r",
+							"   pm.response.to.have.status(412);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"El personal de apoyo no está asignado a este quirófano\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/quirofanos/{{quirofano_id_1}}/personalApoyo/{{personalApoyo_id_2}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"quirofanos",
+						"{{quirofano_id_1}}",
+						"personalApoyo",
+						"{{personalApoyo_id_2}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Asociar personal de apoyo a quirofano",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"   pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "[\r\n    {\r\n        \"id\": {{personalApoyo_id_1}}\r\n    },\r\n    {\r\n\r\n        \"id\": {{personalApoyo_id_2}}\r\n    }\r\n]",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/quirofanos/{{quirofano_id_1}}/personalApoyo",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"quirofanos",
+						"{{quirofano_id_1}}",
+						"personalApoyo"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Asociar personal de apoyo que no existe a un quirofano",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {\r",
+							"   pm.response.to.have.status(404);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"Personal de apoyo no encontrado con id 0\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "[\r\n    {\r\n        \"id\": 0\r\n    }\r\n]",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/quirofanos/{{quirofano_id_1}}/personalApoyo",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"quirofanos",
+						"{{quirofano_id_1}}",
+						"personalApoyo"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Borrar un personal de apoyo a un quirofano",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/quirofanos/{{quirofano_id_1}}/personalApoyo/{{personalApoyo_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"quirofanos",
+						"{{quirofano_id_1}}",
+						"personalApoyo",
+						"{{personalApoyo_id_1}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Borrar un personal de apoyo 2 a un quirofano",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/quirofanos/{{quirofano_id_1}}/personalApoyo/{{personalApoyo_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"quirofanos",
+						"{{quirofano_id_1}}",
+						"personalApoyo",
+						"{{personalApoyo_id_1}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Borrar un personal de apoyo a un quirofano que no existe",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {\r",
+							"   pm.response.to.have.status(404);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"Quirofano no encontrado\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/quirofanos/0/personalApoyo/{{personalApoyo_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"quirofanos",
+						"0",
+						"personalApoyo",
+						"{{personalApoyo_id_1}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Borrar un personal de apoyo que no existe a un quirofano",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {\r",
+							"   pm.response.to.have.status(404);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"Personal de apoyo no encontrado\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/quirofanos/{{quirofano_id_1}}/personalApoyo/0",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"quirofanos",
+						"{{quirofano_id_1}}",
+						"personalApoyo",
+						"0"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Borrar un quirofano",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Qx-01\",\r\n    \"ubicacion\": \"Piso 2 - Ala Norte\",\r\n    \"tipo\": \"PEDIATRIA\",\r\n    \"estado\": \"DISPONIBLE\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/quirofanos/{{quirofano_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"quirofanos",
+						"{{quirofano_id_1}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Borrar personal apoyo",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Ana Torres\",\r\n    \"contacto\": \"3109876543\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/personalApoyo/{{personalApoyo_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"personalApoyo",
+						"{{personalApoyo_id_1}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Borrar personal apoyo 2",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Carlos Pérez\",\r\n    \"contacto\": \"3001234567\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/personalApoyo/{{personalApoyo_id_2}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"personalApoyo",
+						"{{personalApoyo_id_2}}"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

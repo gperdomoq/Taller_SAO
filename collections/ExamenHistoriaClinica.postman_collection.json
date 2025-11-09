@@ -1,0 +1,228 @@
+{
+	"info": {
+		"_postman_id": "35c982a2-a96b-4215-bdd4-dc6a31278e96",
+		"name": "ExamenHistoriaClinica",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "47392844",
+		"_collection_link": "https://li-ramirez-7251978.postman.co/workspace/9d16a0f4-4289-4c9e-8be7-d0c1780f6195/collection/47392844-35c982a2-a96b-4215-bdd4-dc6a31278e96?action=share&source=collection_link&creator=47392844"
+	},
+	"item": [
+		{
+			"name": "Crear Examen",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('201 Created', ()=>pm.response.to.have.status(201)); pm.environment.set('examenId', pm.response.json().id);"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"tipo\": \"SANGRE\",\n  \"resultado\": \"NORMAL\",\n  \"fecha\": \"2025-09-27\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/examenes",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"examenes"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Crear Historia Cinica",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('201 Created', ()=>pm.response.to.have.status(201)); pm.environment.set('historiaId', pm.response.json().id);"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"cambioFecha\": \"2025-10-04\",\r\n    \"estado\": \"ACTUALIZADA\",\r\n    \"nota\": \"Historia clinica al dia del paciente\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/historiasClinicas",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"historiasClinicas"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Reasociar Historia Clínica a Examen",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('OK', ()=>pm.expect(pm.response.code).to.be.oneOf([200,201,204]));"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/examenes/{{examenId}}/historiaClinica/{{historiaId}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"examenes",
+						"{{examenId}}",
+						"historiaClinica",
+						"{{historiaId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Obtener Historia Clínica de un Examen",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('OK', ()=>pm.expect(pm.response.code).to.be.oneOf([200,201,204]));"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/examenes/{{examenId}}/historiaClinica",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"examenes",
+						"{{examenId}}",
+						"historiaClinica"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Eliminar relación Examen-Historia Clínica",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('OK', ()=>pm.expect(pm.response.code).to.be.oneOf([200,201,204]));"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/examenes/{{examenId}}/historiaClinica",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"examenes",
+						"{{examenId}}",
+						"historiaClinica"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Eliminar Examen",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('204 No Content', ()=>pm.response.to.have.status(204));"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/examenes/{{examenId}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"examenes",
+						"{{examenId}}"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
